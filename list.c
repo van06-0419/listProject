@@ -2,12 +2,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// 1. 初始化链表
+// 1. инициализация списка.
 Node* init_list(void) {
-    return NULL; // 空链表用NULL表示
+    return NULL;
 }
 
-// 2. 添加元素到链表末尾
+// 2. дабавление элемента в конец.
 void add_element(Node** head, int value) {
     Node* new_node = (Node*)malloc(sizeof(Node));
     if (new_node == NULL) {
@@ -17,13 +17,13 @@ void add_element(Node** head, int value) {
     new_node->data = value;
     new_node->next = NULL;
 
-    // 如果链表为空，新节点即为头节点
+    // если список пуст, то новый узел становится головной
     if (*head == NULL) {
         *head = new_node;
         return;
     }
 
-    // 否则遍历到链表末尾并添加
+    // Иначе проходить до конца списка и добавлять.
     Node* current = *head;
     while (current->next != NULL) {
         current = current->next;
@@ -31,9 +31,9 @@ void add_element(Node** head, int value) {
     current->next = new_node;
 }
 
-// 3. 从链表中删除特定元素
+// 3. удаление по значение
 int remove_element(Node** head, int value) {
-    if (*head == NULL) return 0; // 空链表
+    if (*head == NULL) return 0;
 
     // 如果要删除的是头节点
     if ((*head)->data == value) {
